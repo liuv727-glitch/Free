@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXIT*</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       STRICT VISUAL SYSTEM — BOOK PALETTE & PP MONDWEST ONLY
+       ========================================================================== */
+    :root {
+      --blue: #1400FF;
+      --red: #FF2A1F;
+      --teal: #00A3A3;
+      --white: #FFFFFF;
+      --black: #111111;
+      --font: 'PP Mondwest', 'VT323', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: var(--font);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: var(--blue);
+      color: var(--white);
+      font-family: var(--font);
+      overflow: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    body.clear-mode {
+      background-color: var(--white);
+      color: var(--black);
+      overflow-y: auto;
+    }
+
+    button, select, option, input {
+      font-family: var(--font);
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+
+    body.clear-mode button:focus-visible {
+      outline-color: var(--black);
+    }
+
+    /* ==========================================================================
+       MAIN FULL-BLEED CANVAS & IMMEDIATE SYSTEM TYPING
+       ========================================================================== */
+    #stage {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 28px;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: clamp(40px, 7.2vw, 92px);
+      line-height: 0.96;
+      font-weight: 400;
+      text-transform: uppercase;
+      white-space: pre-line;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    .headline-left {
+      text-align: left;
+      width: min(760px, 100%);
+    }
+
+    .entry-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: min(720px, 100%);
+    }
+
+    .entry-btn-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: clamp(0px, 8vw, 80px);
+      min-height: 52px;
+    }
+
+    /* ==========================================================================
+       FLAT BORDERLESS BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background-color: var(--white);
+      color: var(--blue);
+      font-size: 26px;
+      line-height: 1;
+      padding: 13px 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-black {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    .btn-red {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-outline-clear {
+      background-color: var(--white);
+      color: var(--black);
+      border: 1px solid var(--black);
+      font-size: 22px;
+      padding: 10px 22px;
+    }
+
+    /* ==========================================================================
+       TOP-RIGHT "X" CLOSE CONTROL
+       ========================================================================== */
+    .big-x {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 56px;
+      line-height: 1;
+      padding: 4px 8px;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .big-x.fleeing {
+      transition: left 0.14s linear, top 0.14s linear, font-size 0.14s linear;
+    }
+
+    /* ==========================================================================
+       STEP 2 — SPONSORED REDIRECT AD CARD (BORDERLESS WHITE + RED HEADER)
+       ========================================================================== */
+    .ad-hijack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: min(460px, calc(100vw - 32px));
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      z-index: 25;
+      cursor: pointer;
+    }
+
+    .ad-hijack-bar {
+      background-color: var(--red);
+      color: var(--white);
+      padding: 10px 14px;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .ad-hijack-body {
+      padding: 32px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .ad-hijack-title {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 0.95;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .ad-hijack-cta {
+      display: inline-block;
+      align-self: center;
+      background-color: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 11px 24px;
+      font-size: 24px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .ad-skip-fallback {
+      border: none;
+      background-color: transparent;
+      color: var(--black);
+      font-size: 16px;
+      padding: 4px 8px;
+      align-self: center;
+      text-decoration: underline;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       STEP 4B — COUNTDOWN & PROGRESS BAR ONLY (DIRECTLY ON BLUE CANVAS)
+       ========================================================================== */
+    .wait-wrap {
+      width: min(560px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .countdown-badge {
+      background-color: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .countdown-badge.flash {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background-color: var(--white);
+      border: none;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--red);
+    }
+
+    .wait-status {
+      margin: 0;
+      font-size: clamp(22px, 3.2vw, 30px);
+      line-height: 1.15;
+      text-align: center;
+      color: var(--white);
+      text-transform: uppercase;
+      min-height: 2.3em;
+    }
+
+    /* ==========================================================================
+       MODALS & CARDS (STEPS 5, 6, 7 — BORDERLESS WHITE)
+       ========================================================================== */
+    .card {
+      width: min(480px, 100%);
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: none;
+      color: var(--white);
+      font-size: 21px;
+      line-height: 1;
+      text-transform: uppercase;
+      min-height: 38px;
+    }
+
+    .card-bar.red { background-color: var(--red); }
+    .card-bar.teal { background-color: var(--teal); }
+
+    .modal-tiny-x {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background-color: transparent;
+      color: var(--white);
+      font-size: 24px;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-body {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-heading {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: pre-line;
+      color: var(--black);
+    }
+
+    .card-copy {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.18;
+      white-space: pre-line;
+      color: var(--black);
+    }
+
+    .modal-stack {
+      position: relative;
+      width: min(480px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-offset {
+      position: absolute;
+      top: 30px;
+      left: 22px;
+      width: 100%;
+      z-index: 30;
+    }
+
+    /* Step 6 — 3px Solid Black Edge Reject + Wide Bar Button */
+    .privacy-bar {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      height: 56px;
+      background-color: #EFEFEF;
+    }
+
+    #rejectEdge {
+      width: 3px;
+      min-width: 3px;
+      max-width: 3px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background-color: var(--black);
+      flex: none;
+    }
+
+    .keep-sharing-btn {
+      flex: 1;
+      border: none;
+      background-color: #EFEFEF;
+      color: var(--black);
+      font-size: clamp(18px, 2.8vw, 23px);
+      line-height: 1;
+      padding: 0 14px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .status-note {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .status-note.teal-text { color: var(--teal); }
+    .status-note.red-text { color: var(--red); }
+
+    /* Step 7 — Survey Select & Custom Square Checkbox */
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .book-select {
+      width: 100%;
+      border: 1px solid var(--black);
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 22px;
+      padding: 10px 36px 10px 12px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 18px;
+      color: var(--black);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      line-height: 1.1;
+      cursor: pointer;
+      user-select: none;
+      color: var(--black);
+    }
+
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border: 2px solid var(--black);
+      background-color: var(--white);
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .custom-check:checked {
+      background-color: var(--black);
+    }
+
+    .custom-check:checked::after {
+      content: 'X';
+      color: var(--white);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       STEP 8 — CLEAR MODE EXIT RECEIPT (MINIMAL, NO ORANGE STAMP)
+       ========================================================================== */
+    .receipt-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      padding: 24px 0;
+    }
+
+    .receipt-card {
+      width: min(440px, 100%);
+      background-color: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 48px;
+      line-height: 0.9;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .receipt-subtitle {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .receipt-divider {
+      border: none;
+      border-top: 1px dashed var(--black);
+      margin: 4px 0;
+    }
+
+    .receipt-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 22px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .receipt-row .val-red { color: var(--red); }
+    .receipt-row .val-teal { color: var(--teal); }
+
+    @media (max-width: 560px) {
+      .modal-offset {
+        left: 8px;
+        top: 22px;
+      }
+      .big-x {
+        top: 16px;
+        right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-live="polite"></main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         STATE & CLEANUP REGISTRY
+         ======================================================================== */
+      const stage = document.getElementById('stage');
+      let state = createFreshState();
+      let activeCleanups = [];
+
+      function createFreshState() {
+        return {
+          step: 1,
+          startTime: Date.now(),
+          endTime: null,
+          exitAttempts: 0,
+          dataSharingKept: true,
+          exited: false
+        };
+      }
+
+      function addCleanup(fn) {
+        activeCleanups.push(fn);
+      }
+
+      function runCleanups() {
+        while (activeCleanups.length) {
+          const fn = activeCleanups.pop();
+          try { fn(); } catch (_) {}
+        }
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+      }
+
+      /* ========================================================================
+         IMMEDIATE TYPING ENGINE (NO CURSOR, NO PRE-DELAY, CLICK CANVAS TO FINISH)
+         ======================================================================== */
+      function typeSystemText(el, text, onDone) {
+        let idx = 0;
+        let finished = false;
+        let timerId = null;
+
+        el.textContent = '';
+
+        function finishNow() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timerId);
+          stage.removeEventListener('click', onStageClick);
+          el.textContent = text;
+          if (typeof onDone === 'function') onDone();
+        }
+
+        function onStageClick(e) {
+          if (e.target === stage || e.target === el || e.target.closest('.entry-wrap')) {
+            if (!e.target.closest('button')) finishNow();
+          }
+        }
+
+        function stepChar() {
+          if (finished) return;
+          if (idx >= text.length) {
+            finishNow();
+            return;
+          }
+          const ch = text[idx];
+          el.textContent += ch;
+          idx += 1;
+
+          let delay = 36;
+          if (ch === '\n') delay = 120;
+          else if (ch === '.' || ch === '!' || ch === '?' || ch === ',' || ch === '~') delay = 95;
+
+          timerId = setTimeout(stepChar, delay);
+        }
+
+        stage.addEventListener('click', onStageClick);
+        addCleanup(() => {
+          finished = true;
+          clearTimeout(timerId);
+          stage.removeEventListener('click', onStageClick);
+        });
+
+        // Start typing immediately with zero pre-delay
+        stepChar();
+      }
+
+      /* ========================================================================
+         NATIVE BEFOREUNLOAD GUARD (STEPS 1–7 ONLY)
+         ======================================================================== */
+      function handleBeforeUnload(e) {
+        if (!state.exited) {
+          e.preventDefault();
+          e.returnValue = '';
+          return '';
+        }
+      }
+      window.addEventListener('beforeunload', handleBeforeUnload);
+
+      /* ========================================================================
+         STEP ROUTER
+         ======================================================================== */
+      function goToStep(stepNum) {
+        runCleanups();
+        state.step = stepNum;
+        stage.innerHTML = '';
+
+        if (stepNum === 8) {
+          state.exited = true;
+          state.endTime = state.endTime || Date.now();
+          document.body.classList.add('clear-mode');
+        } else {
+          state.exited = false;
+          document.body.classList.remove('clear-mode');
+        }
+
+        switch (stepNum) {
+          case 1: renderStep1(); break;
+          case 2: renderStep2(); break;
+          case 3: renderStep3(); break;
+          case 4: renderStep4A(); break;
+          case 5: renderStep5(); break;
+          case 6: renderStep6(); break;
+          case 7: renderStep7A(); break;
+          case 8: renderStep8(); break;
+        }
+      }
+
+      /* ========================================================================
+         STEP 1 — LANDING ("WELCOME!\nPLEASE LEAVE!")
+         ======================================================================== */
+      function renderStep1() {
+        stage.innerHTML = `
+          <div class="entry-wrap">
+            <h1 class="headline" id="entry-headline"></h1>
+            <div class="entry-btn-row" id="entry-btn-row"></div>
+          </div>
+        `;
+
+        const headline = document.getElementById('entry-headline');
+        const btnRow = document.getElementById('entry-btn-row');
+
+        typeSystemText(headline, 'WELCOME!\nPLEASE LEAVE!', () => {
+          btnRow.innerHTML = `<button type="button" class="btn" id="ok-leave-btn">OK, I leave.</button>`;
+          document.getElementById('ok-leave-btn').addEventListener('click', () => {
+            state.exitAttempts += 1;
+            goToStep(2);
+          });
+        });
+      }
+
+      /* ========================================================================
+         STEP 2 — FAKE EXIT & SPONSORED REDIRECT HIJACK
+         ======================================================================== */
+      function renderStep2() {
+        stage.innerHTML = `
+          <button type="button" class="big-x" id="step2-x" aria-label="Close">X</button>
+          <h1 class="headline headline-left" id="step2-headline"></h1>
+        `;
+
+        const xBtn = document.getElementById('step2-x');
+        const headline = document.getElementById('step2-headline');
+        let hijacked = false;
+        let redirected = false;
+        let adClicks = 0;
+
+        typeSystemText(headline, 'GREAT,\nCLOSE THIS PLEASE.\nBYEBYE~');
+
+        function advanceAfterAd() {
+          if (state.step === 2) goToStep(3);
+        }
+
+        function onReturn() {
+          if (redirected) advanceAfterAd();
+        }
+
+        function onVisChange() {
+          if (redirected && document.visibilityState === 'visible') advanceAfterAd();
+        }
+
+        window.addEventListener('focus', onReturn);
+        document.addEventListener('visibilitychange', onVisChange);
+        addCleanup(() => {
+          window.removeEventListener('focus', onReturn);
+          document.removeEventListener('visibilitychange', onVisChange);
+        });
+
+        function triggerAdHijack() {
+          if (hijacked) return;
+          hijacked = true;
+          state.exitAttempts += 1;
+
+          const ad = document.createElement('div');
+          ad.className = 'ad-hijack';
+          ad.id = 'sponsored-ad';
+          ad.setAttribute('role', 'dialog');
+          ad.setAttribute('aria-label', 'Sponsored Redirect');
+          ad.innerHTML = `
+            <div class="ad-hijack-bar">SPONSORED REDIRECT</div>
+            <div class="ad-hijack-body">
+              <p class="ad-hijack-title">LIMITED TIME OFFER*</p>
+              <span class="ad-hijack-cta">SHOP NOW</span>
+              <div id="ad-fallback-slot"></div>
+            </div>
+          `;
+          stage.appendChild(ad);
+
+          // Attempt to open external shopping tab gracefully
+          try {
+            const w = window.open('https://www.amazon.com', '_blank', 'noopener');
+            if (w) {
+              redirected = true;
+            } else {
+              showFallbackDismiss();
+            }
+          } catch (_) {
+            showFallbackDismiss();
+          }
+
+          function showFallbackDismiss() {
+            const slot = document.getElementById('ad-fallback-slot');
+            if (slot && !document.getElementById('ad-skip-btn')) {
+              slot.innerHTML = `<button type="button" class="ad-skip-fallback" id="ad-skip-btn">DISMISS</button>`;
+            }
+          }
+
+          ad.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'ad-skip-btn') {
+              e.stopPropagation();
+              advanceAfterAd();
+              return;
+            }
+            adClicks += 1;
+            state.exitAttempts += 1;
+            redirected = true;
+            try {
+              const w = window.open('https://www.amazon.com', '_blank', 'noopener');
+              if (!w || adClicks >= 1) showFallbackDismiss();
+            } catch (_) {
+              showFallbackDismiss();
+            }
+          });
+        }
+
+        function onMouseMove(e) {
+          if (hijacked) return;
+          const rect = xBtn.getBoundingClientRect();
+          const dist = Math.hypot(
+            e.clientX - (rect.left + rect.width / 2),
+            e.clientY - (rect.top + rect.height / 2)
+          );
+          if (dist <= 135) triggerAdHijack();
+        }
+
+        xBtn.addEventListener('click', triggerAdHijack);
+        window.addEventListener('mousemove', onMouseMove);
+        addCleanup(() => window.removeEventListener('mousemove', onMouseMove));
+      }
+
+      /* ========================================================================
+         STEP 3 — FLEEING & SHRINKING X (3 DODGES -> 6PX DOT -> VANISH)
+         ======================================================================== */
+      function renderStep3() {
+        stage.innerHTML = `
+          <button type="button" class="big-x fleeing" id="step3-x" aria-label="Close">X</button>
+          <h1 class="headline headline-left" id="step3-headline"></h1>
+        `;
+
+        const xBtn = document.getElementById('step3-x');
+        const headline = document.getElementById('step3-headline');
+        const sizes = [56, 32, 16, 6];
+        let escapes = 0;
+        let lastEscapeAt = 0;
+
+        // Lock initial top-right coordinates for smooth fleeing
+        const initRect = xBtn.getBoundingClientRect();
+        xBtn.style.left = `${initRect.left}px`;
+        xBtn.style.top = `${initRect.top}px`;
+        xBtn.style.right = 'auto';
+
+        typeSystemText(headline, 'GREAT,\nCLOSE THIS TAB.\nBYEBYE~');
+
+        function escapeX() {
+          const now = Date.now();
+          if (now - lastEscapeAt < 180) return;
+          lastEscapeAt = now;
+
+          state.exitAttempts += 1;
+
+          if (escapes >= 3) {
+            goToStep(4);
+            return;
+          }
+
+          escapes += 1;
+          const nextSize = sizes[escapes];
+          xBtn.style.fontSize = `${nextSize}px`;
+
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+
+          if (escapes === 3) {
+            // 3rd dodge: tiny 6px dot near bottom-right
+            xBtn.textContent = 'x';
+            xBtn.style.left = `${Math.max(40, vw - 76)}px`;
+            xBtn.style.top = `${Math.max(40, vh - 64)}px`;
+          } else {
+            const pad = 56;
+            const nx = pad + Math.random() * Math.max(40, vw - pad * 2 - nextSize);
+            const ny = pad + Math.random() * Math.max(40, vh - pad * 2 - nextSize);
+            xBtn.style.left = `${nx}px`;
+            xBtn.style.top = `${ny}px`;
+          }
+        }
+
+        function onMouseMove(e) {
+          const rect = xBtn.getBoundingClientRect();
+          const threshold = escapes === 3 ? 38 : 74;
+          const dist = Math.hypot(
+            e.clientX - (rect.left + rect.width / 2),
+            e.clientY - (rect.top + rect.height / 2)
+          );
+          if (dist <= threshold) escapeX();
+        }
+
+        xBtn.addEventListener('click', escapeX);
+        window.addEventListener('mousemove', onMouseMove);
+        addCleanup(() => window.removeEventListener('mousemove', onMouseMove));
+      }
+
+      /* ========================================================================
+         STEP 4A — NEED HELP?
+         ======================================================================== */
+      function renderStep4A() {
+        stage.innerHTML = `
+          <div class="entry-wrap">
+            <h1 class="headline" id="step4-headline"></h1>
+            <div id="step4-btn-slot" style="min-height: 52px;"></div>
+          </div>
+        `;
+
+        const headline = document.getElementById('step4-headline');
+        const btnSlot = document.getElementById('step4-btn-slot');
+
+        typeSystemText(headline, 'OOPS, NAUGHTY.\nNEED HELP?', () => {
+          btnSlot.innerHTML = `<button type="button" class="btn" id="find-x-btn">FIND X</button>`;
+          document.getElementById('find-x-btn').addEventListener('click', renderStep4B);
+        });
+      }
+
+      /* ========================================================================
+         STEP 4B — COUNTDOWN & PROGRESS BAR ONLY (NO VIDEO AD)
+         ======================================================================== */
+      function renderStep4B() {
+        runCleanups();
+        stage.innerHTML = `
+          <div class="wait-wrap">
+            <div class="countdown-badge" id="countdown-badge">ENDS IN 10S</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="wait-status" id="wait-status"></p>
+          </div>
+        `;
+
+        const badge = document.getElementById('countdown-badge');
+        const fill = document.getElementById('progress-fill');
+        const status = document.getElementById('wait-status');
+
+        const baseMsg = 'SHHH, X IS SCARED... BE QUIET AND WAIT PATIENTLY...';
+        const movedMsg = 'YOU MOVED. SHHH, X IS SCARED... WAIT PATIENTLY...';
+
+        typeSystemText(status, baseMsg);
+
+        const DURATION_MS = 10000;
+        let startStamp = performance.now();
+        let armed = false;
+        let lastX = null;
+        let lastY = null;
+        let rafId = null;
+        let flashTimeout = null;
+        let msgTimeout = null;
+
+        // 400ms grace period before stillness detection arms
+        const armTimeout = setTimeout(() => {
+          armed = true;
+          startStamp = performance.now();
+        }, 400);
+
+        function resetCountdown() {
+          state.exitAttempts += 1;
+          startStamp = performance.now();
+          fill.style.width = '0%';
+          badge.textContent = 'ENDS IN 10S';
+
+          status.textContent = movedMsg;
+          clearTimeout(msgTimeout);
+          msgTimeout = setTimeout(() => {
+            if (state.step === 4 && status) status.textContent = baseMsg;
+          }, 1800);
+
+          badge.classList.add('flash');
+          clearTimeout(flashTimeout);
+          flashTimeout = setTimeout(() => badge.classList.remove('flash'), 200);
+        }
+
+        function onMouseMove(e) {
+          if (!armed) return;
+          if (lastX !== null && lastY !== null) {
+            const delta = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+            if (delta > 6) {
+              resetCountdown();
+            }
+          }
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+
+        function tick(now) {
+          if (state.step !== 4) return;
+          if (armed) {
+            const elapsed = now - startStamp;
+            const remainingMs = Math.max(0, DURATION_MS - elapsed);
+            const remainingSec = Math.ceil(remainingMs / 1000);
+            badge.textContent = `ENDS IN ${remainingSec}S`;
+            fill.style.width = `${Math.min(100, (elapsed / DURATION_MS) * 100)}%`;
+
+            if (remainingMs <= 0) {
+              goToStep(5);
+              return;
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        rafId = requestAnimationFrame(tick);
+        window.addEventListener('mousemove', onMouseMove);
+
+        addCleanup(() => {
+          clearTimeout(armTimeout);
+          clearTimeout(flashTimeout);
+          clearTimeout(msgTimeout);
+          cancelAnimationFrame(rafId);
+          window.removeEventListener('mousemove', onMouseMove);
+        });
+      }
+
+      /* ========================================================================
+         STEP 5 — RETURNING X + ALERT RED CONFIRMSHAMING MODALS
+         ======================================================================== */
+      function renderStep5() {
+        stage.innerHTML = `
+          <button type="button" class="big-x" id="step5-x" aria-label="Close">X</button>
+          <div id="step5-center" style="width:100%; display:flex; justify-content:center;">
+            <h1 class="headline" id="step5-headline"></h1>
+          </div>
+        `;
+
+        const xBtn = document.getElementById('step5-x');
+        const center = document.getElementById('step5-center');
+        const headline = document.getElementById('step5-headline');
+
+        typeSystemText(headline, 'X IS BACK.\nGO AHEAD.');
+
+        function openWaitModal() {
+          state.exitAttempts += 1;
+          center.innerHTML = `
+            <div class="modal-stack" id="modal-stack">
+              <div class="card" role="dialog" aria-modal="true" aria-label="Wait a second">
+                <div class="card-bar red">
+                  <span>WAIT A SECOND...</span>
+                  <button type="button" class="modal-tiny-x" id="modal1-x" aria-label="Close modal">x</button>
+                </div>
+                <div class="card-body">
+                  <p class="card-copy">Just kidding... I was lonely. Are you really sure you want to leave?</p>
+                  <button type="button" class="btn btn-red btn-block" id="stay-btn">STAY</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('stay-btn').addEventListener('click', () => {
+            state.exitAttempts += 1;
+            center.innerHTML = `<h1 class="headline" id="stay-thanks"></h1>`;
+            typeSystemText(document.getElementById('stay-thanks'), 'THANK YOU FOR STAYING.');
+          });
+
+          document.getElementById('modal1-x').addEventListener('click', () => {
+            if (document.getElementById('modal2')) return;
+            state.exitAttempts += 1;
+
+            const m2 = document.createElement('div');
+            m2.id = 'modal2';
+            m2.className = 'card modal-offset';
+            m2.setAttribute('role', 'dialog');
+            m2.setAttribute('aria-modal', 'true');
+            m2.innerHTML = `
+              <div class="card-bar red">
+                <span>ONE LAST CHECK</span>
+              </div>
+              <div class="card-body">
+                <p class="card-copy">Wait, you really want to leave? Just one last check.</p>
+                <button type="button" class="btn btn-red btn-block" id="force-quit-btn">FORCE QUIT</button>
+              </div>
+            `;
+            document.getElementById('modal-stack').appendChild(m2);
+
+            document.getElementById('force-quit-btn').addEventListener('click', () => {
+              state.exitAttempts += 1;
+              goToStep(6);
+            });
+          });
+        }
+
+        xBtn.addEventListener('click', openWaitModal);
+      }
+
+      /* ========================================================================
+         STEP 6 — PRIVACY & LOCATION 3PX REJECT SLIVER
+         ======================================================================== */
+      function renderStep6() {
+        stage.innerHTML = `
+          <button type="button" class="big-x" id="step6-x" aria-label="Close">X</button>
+          <div class="card" role="dialog" aria-modal="true" aria-label="Privacy settings">
+            <div class="card-bar teal">
+              <span>PRIVACY &amp; LOCATION</span>
+            </div>
+            <div class="card-body">
+              <h2 class="card-heading">KEEP SHARING PRIVATE INFO?</h2>
+              <p class="card-copy">Your personal info and location sharing are currently active for this session.</p>
+              <div class="privacy-bar">
+                <button type="button" id="rejectEdge" aria-label="Reject and stop sharing"></button>
+                <button type="button" class="keep-sharing-btn" id="keep-sharing-btn">I WOULD LIKE TO KEEP SHARING</button>
+              </div>
+              <div id="privacy-status-slot"></div>
+            </div>
+          </div>
+        `;
+
+        let locked = false;
+
+        function handleChoice(keepSharing) {
+          if (locked) return;
+          locked = true;
+          state.dataSharingKept = keepSharing;
+          if (keepSharing) state.exitAttempts += 1;
+
+          const slot = document.getElementById('privacy-status-slot');
+          slot.innerHTML = keepSharing
+            ? `<p class="status-note red-text">Sharing kept on.</p>`
+            : `<p class="status-note teal-text">Sharing disabled.</p>`;
+
+          const t = setTimeout(() => goToStep(7), 900);
+          addCleanup(() => clearTimeout(t));
+        }
+
+        document.getElementById('keep-sharing-btn').addEventListener('click', () => handleChoice(true));
+        document.getElementById('rejectEdge').addEventListener('click', () => handleChoice(false));
+        document.getElementById('step6-x').addEventListener('click', () => {
+          state.exitAttempts += 1;
+        });
+      }
+
+      /* ========================================================================
+         STEP 7A — EXPERIENCE SURVEY DROPDOWN
+         ======================================================================== */
+      function renderStep7A() {
+        const options = [
+          'Amazing experience',
+          'Best website ever',
+          "Can't wait to continue",
+          'I just want to leave',
+          'Literally life-changing'
+        ];
+
+        stage.innerHTML = `
+          <div class="card" role="dialog" aria-modal="true" aria-label="Experience survey">
+            <div class="card-body">
+              <h2 class="card-heading">TELL US ABOUT YOUR EXPERIENCE</h2>
+              <div class="select-wrap">
+                <select class="book-select" id="survey-select" aria-label="Experience rating">
+                  <option value="" disabled selected>-- SELECT AN OPTION --</option>
+                  ${options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+                </select>
+                <span class="select-arrow" aria-hidden="true">▼</span>
+              </div>
+              <div id="survey-msg-slot"></div>
+            </div>
+          </div>
+        `;
+
+        const select = document.getElementById('survey-select');
+        const msgSlot = document.getElementById('survey-msg-slot');
+
+        select.addEventListener('change', () => {
+          const val = select.value;
+          if (!val) return;
+
+          if (val === 'I just want to leave') {
+            renderStep7B();
+          } else {
+            state.exitAttempts += 1;
+            msgSlot.innerHTML = `<p class="status-note">We appreciate that! So glad you want to stay.</p>`;
+          }
+        });
+      }
+
+      /* ========================================================================
+         STEP 7B — DOUBLE-NEGATIVE CHECKBOX
+         ======================================================================== */
+      function renderStep7B() {
+        stage.innerHTML = `
+          <div class="card" role="dialog" aria-modal="true" aria-label="Final exit confirmation">
+            <div class="card-body">
+              <label class="checkbox-label">
+                <input type="checkbox" class="custom-check" id="double-neg-check" />
+                <span>Don't not continue to stay</span>
+              </label>
+              <button type="button" class="btn btn-black btn-block" id="confirm-exit-btn">CONFIRM EXIT</button>
+              <div id="dn-msg-slot"></div>
+            </div>
+          </div>
+        `;
+
+        let locked = false;
+
+        document.getElementById('confirm-exit-btn').addEventListener('click', () => {
+          if (locked) return;
+          const checked = document.getElementById('double-neg-check').checked;
+
+          if (checked) {
+            locked = true;
+            state.exitAttempts += 1;
+            document.getElementById('dn-msg-slot').innerHTML =
+              `<p class="status-note red-text">Confirmed: continuing to stay.</p>`;
+            const t = setTimeout(() => {
+              goToStep(1);
+            }, 1000);
+            addCleanup(() => clearTimeout(t));
+          } else {
+            state.endTime = Date.now();
+            goToStep(8);
+          }
+        });
+      }
+
+      /* ========================================================================
+         STEP 8 — CLEAR MODE EXIT RECEIPT (MINIMAL, NO ORANGE STAMP)
+         ======================================================================== */
+      function renderStep8() {
+        const elapsed = formatDuration((state.endTime || Date.now()) - state.startTime);
+        const sharingMarkup = state.dataSharingKept
+          ? `<span class="val-red">STILL SHARING</span>`
+          : `<span class="val-teal">DISABLED</span>`;
+
+        stage.innerHTML = `
+          <div class="receipt-wrap">
+            <div class="receipt-card" role="region" aria-label="Exit Receipt">
+              <h1 class="receipt-title">EXIT* RECEIPT</h1>
+              <p class="receipt-subtitle">YOU MADE IT OUT.</p>
+              <hr class="receipt-divider" />
+              <div class="receipt-rows">
+                <div class="receipt-row">
+                  <span>TIME SPENT</span>
+                  <span>${elapsed}</span>
+                </div>
+                <div class="receipt-row">
+                  <span>EXIT ATTEMPTS</span>
+                  <span>${state.exitAttempts}</span>
+                </div>
+                <div class="receipt-row">
+                  <span>PRIVATE INFO &amp; LOCATION SHARING</span>
+                  ${sharingMarkup}
+                </div>
+              </div>
+              <hr class="receipt-divider" />
+            </div>
+            <button type="button" class="btn btn-outline-clear" id="enter-again-btn">ENTER AGAIN</button>
+          </div>
+        `;
+
+        document.getElementById('enter-again-btn').addEventListener('click', () => {
+          state = createFreshState();
+          goToStep(1);
+        });
+      }
+
+      /* ========================================================================
+         PRESENTER KEYBOARD SHORTCUTS (SHIFT + 1 THROUGH SHIFT + 8)
+         ======================================================================== */
+      window.addEventListener('keydown', (e) => {
+        if (!e.shiftKey) return;
+        const match = /^Digit([1-8])$/.exec(e.code);
+        if (match) {
+          e.preventDefault();
+          const targetStep = Number(match[1]);
+          if (targetStep === 8 && !state.endTime) {
+            state.endTime = Date.now();
+          }
+          goToStep(targetStep);
+        }
+      });
+
+      /* ========================================================================
+         BOOT
+         ======================================================================== */
+      window.addEventListener('load', () => {
+        goToStep(1);
+      });
+    })();
+  </script>
+</body>
+</html>
